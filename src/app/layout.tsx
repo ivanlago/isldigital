@@ -5,8 +5,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://isl.digital"),
-  title: { default: "ISL Digital | Tecnologia que transforma negócios", template: "%s | ISL Digital" },
-  description: "Engenharia de software em Salvador, com atendimento em todo o Brasil. Desenvolvemos websites, sistemas, SaaS e soluções com inteligência artificial.",
+  title: { default: "ISL Digital | Desenvolvimento de Software", template: "%s | ISL Digital" },
+  description: "Desenvolvimento de software em Salvador, com atendimento em todo o Brasil. Criamos sistemas personalizados, APIs e integrações e evoluímos softwares existentes.",
   openGraph: { type: "website", locale: "pt_BR", siteName: "ISL Digital" },
 };
 

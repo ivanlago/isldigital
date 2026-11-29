@@ -6,6 +6,8 @@ import { aggenda, faq, groups, process as stages, projects, segments, services, 
 
 import { getWhatsAppNumber } from "../content/contact";
 
+import { servicePageHref } from "../content/service-pages";
+
 export const metadata = { alternates: { canonical: "/" } };
 
 function Brand() {
@@ -43,7 +45,7 @@ export default function Home() {
           <Brand />
           <Navigation solutions={groups.map((group, index) => (
             <div key={group}><strong>{group}</strong>{services.filter((service) => service.group === index).map((service) => (
-              <Link key={service.slug} href={`/#${service.slug}`}>{service.name}</Link>
+              <Link key={service.slug} href={servicePageHref(service.slug) ?? `/#${service.slug}`}>{service.name}</Link>
             ))}</div>
           ))}>
             <Link href="/#produtos">Produtos</Link><Link href="/#portfolio">Portfólio</Link><Link href="/#sobre">Sobre</Link><Link href="/#contato">Contato</Link>
@@ -54,9 +56,9 @@ export default function Home() {
         <section className="hero" id="inicio">
           <div className="container hero-grid">
             <div className="hero-copy">
-              <p className="eyebrow hero-kicker">Tecnologia. Inovação. Resultados.</p>
+              <p className="eyebrow hero-kicker">Desenvolvimento de Software</p>
               <h1>Transformamos ideias em <em>soluções digitais.</em></h1>
-              <p className="hero-description">Desenvolvemos sites, sistemas, plataformas SaaS e soluções com Inteligência Artificial para empresas que desejam crescer, inovar e transformar sua presença digital.</p>
+              <p className="hero-description">Desenvolvemos sistemas personalizados, integramos aplicações e evoluímos softwares que sua empresa já utiliza. Também criamos sites, lojas virtuais e automações com inteligência artificial.</p>
               <div className="actions"><a className="button primary" href="#contato">Transforme seu negócio <ArrowUpRight size={17} /></a><a className="button secondary" href="#solucoes">Conheça nossas soluções</a></div>
             </div>
             <HeroGraphic />
@@ -65,19 +67,32 @@ export default function Home() {
         </section>
 
         <section className="container section" id="solucoes">
-          <Heading label="Soluções" title="Tecnologia para cada etapa do seu negócio." description="Da presença digital à automação inteligente, desenvolvemos soluções que acompanham a evolução da sua empresa." />
-          <div className="services-grid">{services.map(({ slug, name, icon: Icon, description }) => (
-            <article className="service" key={slug} id={slug}>
-              <div className="service-icon"><Icon size={22} /></div><Icon className="service-watermark" aria-hidden="true" />
-              <h3>{name}</h3><p>{description}</p>
-              <Link className="text-link" href={`/orcamento?solucao=${slug}`}>Solicitar orçamento <ArrowUpRight size={15} /></Link>
-            </article>
+          <Heading label="Soluções" title="Tecnologia para cada etapa do seu negócio." description="Da criação e evolução de sistemas à presença digital e à automação, desenvolvemos soluções para o dia a dia da sua empresa." />
+          <div className="service-groups">{groups.map((group, index) => (
+            <section key={group} className="service-group" aria-labelledby={`grupo-${index}`}>
+              <h3 id={`grupo-${index}`}>{group}</h3>
+              <div className="services-grid">{services.filter((service) => service.group === index).map(({ slug, name, icon: Icon, description }) => {
+                const href = servicePageHref(slug);
+                return (
+                <article className="service" key={slug} id={slug}>
+                  <div className="service-icon"><Icon size={22} /></div>
+                  <Icon className="service-watermark" aria-hidden="true" />
+                  <h4>{name}</h4>
+                  <p>{description}</p>
+                  <div className="service-links">
+                    {href && <Link className="text-link" href={href} aria-label={`Conhecer ${name}`}>Saiba mais</Link>}
+                    <Link className="text-link" href={`/orcamento?solucao=${slug}`}>Solicitar orçamento <ArrowUpRight size={15} /></Link>
+                  </div>
+                </article>
+                );
+              })}</div>
+            </section>
           ))}</div>
         </section>
 
         <section className="band" id="produtos">
           <div className="container section">
-            <Heading label="Produtos próprios" title="Conheça nossos produtos digitais." description="Criamos soluções próprias para resolver desafios reais de empresas e profissionais." />
+            <Heading label="Produtos próprios" title="Conheça nossos produtos digitais." description="O Aggenda é uma plataforma SaaS que a ISL Digital desenvolve e evolui para negócios de saúde, beleza e bem-estar." />
             <article className="product">
               <div>
                 <div className="product-mark"><CalendarDays size={23} /> Aggenda</div>
@@ -112,7 +127,8 @@ export default function Home() {
 
         <section className="band" id="sobre"><div className="container section about-grid">
           <div><Heading label="Sobre a ISL Digital" title="Mais do que desenvolver software, criamos soluções." />
-            <p>Somos uma empresa de engenharia de software em Salvador, Bahia, com atendimento em todo o Brasil. Desenvolvemos websites, sistemas e automações que ajudam empresas a simplificar processos e ampliar sua presença digital.</p>
+            <p>A ISL Digital é liderada por um desenvolvedor com cerca de 20 anos de experiência em software, da criação de sistemas à integração e evolução de aplicações.</p>
+            <p>Com sede em Salvador, Bahia, atendemos empresas de todo o Brasil. Desenvolvemos sistemas, sites e automações que ajudam empresas a simplificar processos e ampliar sua presença digital.</p>
             <p>Combinamos desenvolvimento, experiência do usuário e visão de negócio. Cada projeto parte das necessidades do cliente e considera segurança, performance e evolução do software desde o início.</p>
           </div>
           <div className="tech"><h3>Tecnologias que utilizamos</h3>{technologies.map(([label, items]) => <div key={label}><strong>{label}</strong><p>{items}</p></div>)}</div>

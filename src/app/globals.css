@@ -21,7 +21,7 @@ a { color: inherit; text-decoration: none; }
 button, summary { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
 [id] { scroll-margin-top: 6rem; }
-h1,h2,h3 { font-family: var(--heading); letter-spacing: -.045em; line-height: 1.08; font-weight: 650; margin: 0; }
+h1,h2,h3,h4 { font-family: var(--heading); letter-spacing: -.045em; line-height: 1.08; font-weight: 650; margin: 0; }
 h1 { font-size: clamp(2.75rem, 5.65vw, 5.15rem); }
 h2 { font-size: clamp(2.15rem, 4vw, 3.75rem); }
 h3 { font-size: 1.4rem; }
@@ -82,18 +82,23 @@ summary::-webkit-details-marker { display: none; }
 .section-heading h2 { margin: .55rem 0 .65rem; }
 .section-heading p:not(.eyebrow) { max-width: 41rem; }
 .band { background: var(--surface); border-block: 1px solid var(--border); }
-.services-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; }
+.service-groups { display: grid; gap: 2rem; }
+.service-group > h3 { margin-bottom: .85rem; }
+.services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+.service-group:first-child .services-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .service { min-height: 13.4rem; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; padding: 1.2rem; border: 1px solid var(--border); border-radius: .85rem; background: linear-gradient(155deg,#111b30,var(--card) 63%); transition: border-color .2s, transform .2s; }
 .service:hover, .service:focus-within, .service:target { border-color: #577ebd; }
 .service:hover { transform: translateY(-3px); }
-.service:is(:first-child, :nth-child(5), :nth-child(8), :last-child) { grid-column: span 2; }
 .service-icon { display: grid; place-items: center; height: 2.65rem; width: 2.65rem; margin-bottom: .9rem; border: 1px solid #4675cb64; border-radius: .58rem; color: #91bbff; background: #23458156; }
 .service-watermark { position: absolute; z-index: -1; top: 1rem; right: .7rem; width: 5.5rem; height: 5.5rem; transform: rotate(-12deg); color: #5282d91b; stroke-width: .8; }
-.service h3 { font-size: 1.24rem; }
+.service h4 { font-size: 1.24rem; }
 .service p { font-size: .93rem; margin: .55rem 0 .85rem; max-width: 27rem; }
 .text-link { display: inline-flex; gap: .3rem; align-items: center; color: #a1c8ff; font-weight: 650; font-size: .91rem; }
 .text-link:hover { color: #d1e7ff; text-decoration: underline; }
-.service .text-link { margin-top: auto; }
+.service-links { display: flex; flex-wrap: wrap; gap: .35rem .85rem; margin-top: auto; }
+.service-examples-title { font-size: 1.5rem; margin-bottom: .7rem; }
+.service-examples-title + ul { padding-left: 1.2rem; list-style: disc; }
+.service-examples-title + ul li + li, .quote-page p + p { margin-top: .6rem; }
 .product, .contact { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(1.5rem,5vw,4.5rem); padding: clamp(1.25rem,4vw,3.5rem); background: radial-gradient(ellipse at right top,#1e3566 0%, transparent 65%),#10192b; border: 1px solid #2a3a5a; border-radius: 1.2rem; }
 .product-mark { display: flex; align-items: center; gap: .5rem; color: #aebeff; margin-bottom: .9rem; font: 700 1.6rem var(--heading); }
 .product h3 { font-size: clamp(1.9rem,3vw,2.7rem); margin-bottom: .8rem; }
@@ -131,8 +136,7 @@ summary::-webkit-details-marker { display: none; }
   .main-nav[data-open="true"] { display: grid; justify-items: start; }
   .mega-panel { position: static; grid-template-columns: repeat(2,minmax(0,1fr)); width: 100%; padding: .8rem 0 0; border: 0; box-shadow: none; }
   .hero-grid { padding-block: 4rem 3rem; }
-  .services-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .service:is(:first-child, :nth-child(5), :nth-child(8), :last-child) { grid-column: auto; }
+  .services-grid,.service-group:first-child .services-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .attributes { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media(max-width: 40rem) {
@@ -146,7 +150,7 @@ summary::-webkit-details-marker { display: none; }
   .footer-bottom { flex-direction: column; }
 }
 @media(max-width: 28rem) {
-  .services-grid,.process-grid,.segment-grid,.form-row,.mega-panel { grid-template-columns: 1fr; }
+  .services-grid,.service-group:first-child .services-grid,.process-grid,.segment-grid,.form-row,.mega-panel { grid-template-columns: 1fr; }
   .attributes li { align-items: flex-start; font-size: .82rem; }
   .node { padding: .45rem .48rem; }
 }
