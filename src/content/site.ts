@@ -27,6 +27,8 @@ export const aggenda = {
 export const projects = [
   { name: "Aggenda", category: "SaaS", description: "Plataforma própria de gestão, agendamento e automação empresarial.", url: aggenda.url },
   { name: "Nexorum", category: "Sites institucionais", description: "Website institucional desenvolvido com Next.js, React, TypeScript e Tailwind CSS.", url: "https://www.nexorum.io" },
+  { name: "Devialize", category: "Sites institucionais", description: "Site institucional que apresenta as soluções de software e desenvolvimento personalizado da Devialize.", url: "https://www.devialize.com/pt" },
+  { name: "DocGuard", category: "Produto próprio", description: "Plataforma da ISL Digital para centralizar documentos, acompanhar vencimentos e organizar renovações.", url: "https://docguard.cloud/" },
 ];
 
 export const process = [
