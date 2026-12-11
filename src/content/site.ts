@@ -11,6 +11,7 @@ export const services = [
   { slug: "landing-pages", name: "Landing Pages", group: 1, icon: PanelsTopLeft, description: "Páginas focadas em campanhas, lançamentos e captação de clientes." },
   { slug: "e-commerce", name: "Lojas Virtuais", group: 1, icon: ShoppingBag, description: "Venda online com catálogo, pagamentos e gestão de pedidos conforme o escopo." },
   { slug: "minisites", name: "Minisites e Links Inteligentes", group: 1, icon: Link2, description: "Reúna serviços, contatos e links em uma página feita para compartilhar." },
+  { slug: "catalogos-digitais", name: "Catálogos Digitais", group: 1, icon: ShoppingBag, description: "Organize seus produtos em um catálogo online com fotos, descrições e preços." },
   { slug: "cardapios-digitais", name: "Cardápios Digitais", group: 1, icon: Utensils, description: "Apresente categorias, fotos e preços em um cardápio acessível por QR Code." },
   { slug: "agentes-ia", name: "Agentes de Inteligência Artificial", group: 2, icon: Bot, description: "Assistentes que atendem, consultam informações e executam tarefas integradas ao seu negócio." },
   { slug: "automacao-whatsapp", name: "Automação WhatsApp", group: 2, icon: MessageSquare, description: "Automatize atendimentos, agendamentos, notificações e a captação de leads." },

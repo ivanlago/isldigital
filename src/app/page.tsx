@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MessageCircle } from "lucide-react";
 import { HomeHeader } from "../components/home-header";
+import { OfferCarousel } from "../components/offer-carousel";
 import { PortfolioFilter } from "../components/portfolio-filter";
 import { Quote } from "../components/quote";
 import { getContactEmail, getWhatsAppNumber } from "../content/contact";
@@ -19,6 +20,16 @@ const portfolio = projects.map((project) => ({
   type: ["Aggenda", "DocGuard"].includes(project.name) ? "SaaS" : "Sites",
 }));
 const ownProducts = portfolio.filter(({ type }) => type === "SaaS");
+const offers = [
+  { title: "Aggenda", image: "aggenda", mobile: true, href: aggenda.url, action: "Conhecer o Aggenda" },
+  { title: "DocGuard", href: "https://docguard.cloud/", action: "Conhecer o DocGuard" },
+  { title: "Landing Pages", image: "landing-pages", mobile: true, href: "/orcamento?solucao=landing-pages", action: "Pedir orçamento de landing page" },
+  { title: "Sites Institucionais", image: "sites", mobile: true, href: "/orcamento?solucao=sites-institucionais", action: "Pedir orçamento de site" },
+  { title: "Minisites", image: "minisites", mobile: true, href: "/orcamento?solucao=minisites", action: "Pedir orçamento de minisite" },
+  { title: "Catálogos Digitais", image: "catalogos", mobile: true, href: "/orcamento?solucao=catalogos-digitais", action: "Pedir orçamento de catálogo" },
+  { title: "Cardápios Digitais", image: "cardapios", href: "/orcamento?solucao=cardapios-digitais", action: "Pedir orçamento de cardápio" },
+];
+
 const steps = [
   ["Conversa", "Entendemos seu negócio e o que você precisa resolver."],
   ["Proposta", "Você recebe escopo, prazo e valor por escrito."],
@@ -67,10 +78,7 @@ export default function Home() {
             <div className="row"><a className="btn p" href="#portfolio">Ver portfólio</a><a className="btn" href="#orcamento">Pedir orçamento</a></div>
             <div className="trust"><div><b>{portfolio.length}</b>Projetos no portfólio</div><div><b>PT-BR</b>Atendimento em português</div></div>
           </div>
-          <div className="mock" aria-hidden="true">
-            <div className="nb"><Thumbnail name="Aggenda" url={aggenda.url} /></div>
-            <div className="ph"><Thumbnail name="DocGuard" url="https://docguard.cloud/" /></div>
-          </div>
+          <OfferCarousel offers={offers} />
         </div></section>
 
         <section id="solucoes"><div className="wrap">
