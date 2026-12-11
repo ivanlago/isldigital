@@ -19,9 +19,9 @@ Acesse http://localhost:3000. Rode `npm run lint` e `npm run build` para validar
 
 ## Canal comercial
 
-Copie `.env.example` para `.env.local` e preencha `ISL_WHATSAPP_NUMBER` com o número comercial em formato internacional, apenas dígitos. Reinicie o servidor de desenvolvimento ou execute um novo build. O formulário prepara o resumo no navegador e, com o canal configurado, oferece o encaminhamento ao WhatsApp. O resumo também pode ser baixado. A aplicação não persiste dados nem envia e-mails nesta etapa.
+Copie `.env.example` para `.env.local` e preencha `ISL_WHATSAPP_NUMBER` com o número comercial em formato internacional, apenas dígitos. Preencha também ISL_CONTACT_EMAIL com o endereço comercial para exibi-lo no rodapé e disponibilizar o encaminhamento do orçamento pelo aplicativo de e-mail. Reinicie o servidor de desenvolvimento ou execute um novo build. O formulário prepara o resumo no navegador e, com o canal configurado, oferece o encaminhamento ao WhatsApp. O resumo também pode ser baixado. A aplicação não persiste dados nem envia e-mails nesta etapa.
 
-A ilustração do Aggenda é conceitual. O portfólio público inicial usa os dois projetos com URL fornecida. Revise as condições comerciais do Aggenda e o conteúdo aprovado antes da publicação. O domínio canônico configurado no código é `isl.digital`.
+As capas de produtos são ilustrações tipográficas. Os links do portfólio são mantidos em src/content/site.ts. Revise as condições comerciais do Aggenda e o conteúdo aprovado antes da publicação. O domínio canônico configurado no código é `isl.digital`.
 
 ## Próximas fases
 

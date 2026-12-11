@@ -5,7 +5,7 @@ import { ArrowUpRight, Download } from "lucide-react";
 
 type Option = { slug: string; name: string };
 
-export function Quote({ number, options, selected }: { number?: string; options: Option[]; selected?: string }) {
+export function Quote({ number, email, options, selected }: { number?: string; email?: string; options: Option[]; selected?: string }) {
   const [draft, setDraft] = useState("");
 
   function prepare(event: FormEvent<HTMLFormElement>) {
@@ -25,10 +25,11 @@ export function Quote({ number, options, selected }: { number?: string; options:
       <div className="form-row"><label>Nome<input name="name" autoComplete="name" required maxLength={120} /></label><label>E-mail<input type="email" name="email" autoComplete="email" required maxLength={254} /></label></div>
       <label>Sobre o projeto<textarea name="description" required minLength={10} maxLength={1200} rows={4} placeholder="Conte o que você quer desenvolver e quais são seus objetivos." /></label>
       <button type="submit" className="button primary">Preparar orçamento <ArrowUpRight size={17} /></button>
-      {!number && <p className="form-note">O canal de envio está em configuração. Você pode baixar o resumo para guardar seu briefing.</p>}
+      {!number && !email && <p className="form-note">O canal de envio está em configuração. Você pode baixar o resumo para guardar seu briefing.</p>}
       <div aria-live="polite">{draft && <div className="quote-result">
         <p>Resumo pronto para encaminhar.</p>
         {number && <a className="button secondary" href={`https://wa.me/${number}?text=${encodeURIComponent(draft)}`}>Abrir no WhatsApp</a>}
+        {email && <a className="button secondary" href={`mailto:${email}?subject=Or%C3%A7amento%20ISL%20Digital&body=${encodeURIComponent(draft)}`}>Abrir no e-mail</a>}
         <a className="button secondary" href={`data:text/plain;charset=utf-8,${encodeURIComponent(draft)}`} download="orcamento-isl-digital.txt"><Download size={16} /> Baixar resumo</a>
       </div>}</div>
     </form>
