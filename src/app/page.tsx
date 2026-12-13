@@ -7,7 +7,7 @@ import { PortfolioFilter } from "../components/portfolio-filter";
 import { Quote } from "../components/quote";
 import { getContactEmail, getWhatsAppNumber } from "../content/contact";
 import { servicePageHref } from "../content/service-pages";
-import { aggenda, faq, groups, projects, services } from "../content/site";
+import { aggenda, faq, groups, projects, services, subscriptionProducts } from "../content/site";
 
 export const metadata: Metadata = {
   title: { absolute: "ISL Digital | Software, sites e SaaS" },
@@ -43,9 +43,9 @@ function Thumbnail({ name, url }: { name: string; url: string }) {
   </div>;
 }
 
-function ProjectCard({ project, product = false }: { project: (typeof portfolio)[number]; product?: boolean }) {
+function ProjectCard({ project, product = false, wholeCard = false }: { project: (typeof projects)[number]; product?: boolean; wholeCard?: boolean }) {
   const isAggenda = project.name === "Aggenda";
-  return <article className="card">
+  return <article className={wholeCard ? "card product-link-card" : "card"}>
     <div className="im" aria-hidden="true"><Thumbnail name={project.name} url={project.url} /></div>
     <div className="bd">
       <p className="meta"><span className="tag">{project.category}</span></p>
@@ -112,6 +112,7 @@ export default function Home() {
           </div>
           <div className="grid">
             {ownProducts.map((project) => <ProjectCard key={project.name} project={project} product />)}
+            {subscriptionProducts.map((project) => <ProjectCard key={project.name} project={project} wholeCard />)}
             <article className="card">
               <div className="im" aria-hidden="true"><div className="thumb ink"><b>Expirion</b></div></div>
               <div className="bd"><p className="meta"><span className="tag">SaaS</span></p><h3>Expirion</h3>

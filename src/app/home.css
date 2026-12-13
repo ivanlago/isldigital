@@ -44,6 +44,10 @@ header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50
 .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
 .card{background:var(--glass);border:1px solid var(--bd);border-radius:20px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
 .card:hover{transform:translateY(-4px);border-color:var(--c1)}
+.product-link-card{position:relative}
+.product-link-card .row a::after{content:"";position:absolute;inset:0}
+.product-link-card .row a:hover{transform:none}
+.product-link-card:has(a:focus-visible){outline:2px solid var(--c1);outline-offset:3px}
 .card .im{aspect-ratio:16/10}
 .card .bd{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card h3{font-size:1.15rem}

@@ -32,6 +32,12 @@ export const projects = [
   { name: "DocGuard", category: "Produto próprio", description: "Plataforma da ISL Digital para centralizar documentos, acompanhar vencimentos e organizar renovações.", url: "https://docguard.cloud/" },
 ];
 
+export const subscriptionProducts = [
+  { name: "Minisites", category: "SaaS", description: "Crie uma página com seus serviços, contatos e links para compartilhar com clientes.", url: "https://isl.digital/minisites" },
+  { name: "Catálogo Digital", category: "SaaS", description: "Apresente seus produtos em um catálogo online com fotos, preços e consultas pelo WhatsApp.", url: "https://isl.digital/catalogos" },
+  { name: "Cardápio Digital", category: "SaaS", description: "Publique seu cardápio com fotos, preços e adicionais para acesso por link ou QR Code.", url: "https://isl.digital/cardapios" },
+];
+
 export const process = [
   ["Entendimento", "Identificamos as necessidades e os objetivos do negócio."],
   ["Planejamento", "Definimos o escopo, as funcionalidades e a estratégia."],
