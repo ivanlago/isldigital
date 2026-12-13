@@ -160,6 +160,7 @@ export default function Home() {
             <p>Salvador, Bahia · Atendimento em todo o Brasil</p>
           </div>
           <div className="foot-links"><strong>Explore</strong><a href="#solucoes">Soluções</a><a href="#portfolio">Portfólio</a><a href="#produtos">Produtos</a><a href="#sobre">Sobre</a></div>
+          <div className="foot-links"><strong>Legal</strong><a href="/privacidade">Política de Privacidade</a><a href="/termos">Termos de Serviço</a></div>
           <div className="foot-links"><strong>Contato</strong>
             <Link href="/orcamento">Solicitar orçamento</Link>
             {email && <a href={`mailto:${email}`}>{email}</a>}
