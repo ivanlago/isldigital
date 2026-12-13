@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: { absolute: "ISL Digital | Software, sites e SaaS" },
   description: "Sistemas sob medida, sites e produtos SaaS da ISL Digital. Conheça nosso portfólio e prepare seu pedido de orçamento.",
   alternates: { canonical: "/" },
+  verification: { google: "Nx97LLJOpKucmw1lgdvee9N5B9bc15bXj0iEjv-gaX4" },
 };
 
 const portfolio = projects.map((project) => ({
