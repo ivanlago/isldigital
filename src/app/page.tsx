@@ -17,12 +17,11 @@ export const metadata: Metadata = {
 
 const portfolio = projects.map((project) => ({
   ...project,
-  type: ["Aggenda", "DocGuard"].includes(project.name) ? "SaaS" : "Sites",
+  type: project.name === "Aggenda" ? "SaaS" : "Sites",
 }));
 const ownProducts = portfolio.filter(({ type }) => type === "SaaS");
 const offers = [
   { title: "Aggenda", image: "aggenda", mobile: true, href: aggenda.url, action: "Conhecer o Aggenda" },
-  { title: "DocGuard", href: "https://docguard.cloud/", action: "Conhecer o DocGuard" },
   { title: "Landing Pages", image: "landing-pages", mobile: true, href: "/orcamento?solucao=landing-pages", action: "Pedir orçamento de landing page" },
   { title: "Sites Institucionais", image: "sites", mobile: true, href: "/orcamento?solucao=sites-institucionais", action: "Pedir orçamento de site" },
   { title: "Minisites", image: "minisites", mobile: true, href: "/orcamento?solucao=minisites", action: "Pedir orçamento de minisite" },
@@ -38,7 +37,7 @@ const steps = [
 ];
 
 function Thumbnail({ name, url }: { name: string; url: string }) {
-  return <div className={name === "DocGuard" || name === "Devialize" ? "thumb ink" : "thumb"}>
+  return <div className={name === "Devialize" ? "thumb ink" : "thumb"}>
     <b>{name}</b><small>{new URL(url).hostname.replace(/^www\./, "")}</small>
   </div>;
 }
