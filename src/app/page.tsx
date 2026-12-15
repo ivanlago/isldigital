@@ -74,9 +74,8 @@ export default function Home() {
           <div>
             <p className="eyeline">Desenvolvimento de Software</p>
             <h1>Software, sites e SaaS que fazem o seu <span className="gt">negócio vender mais.</span></h1>
-            <p className="l">Criamos sistemas sob medida, sites e produtos digitais, com atendimento em português do começo ao fim.</p>
+            <p className="l">Criamos sistemas sob medida, sites e produtos digitais.</p>
             <div className="row"><a className="btn p" href="#portfolio">Ver portfólio</a><a className="btn" href="#orcamento">Pedir orçamento</a></div>
-            <div className="trust"><div><b>{portfolio.length}</b>Projetos no portfólio</div><div><b>PT-BR</b>Atendimento em português</div></div>
           </div>
           <OfferCarousel offers={offers} />
         </div></section>
