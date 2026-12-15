@@ -23,11 +23,12 @@ const portfolio = projects.map((project) => ({
 const ownProducts = portfolio.filter(({ type }) => type === "SaaS");
 const offers = [
   { title: "Aggenda", image: "aggenda", mobile: true, href: aggenda.url, action: "Conhecer o Aggenda" },
-  { title: "Landing Pages", image: "landing-pages", mobile: true, href: "/orcamento?solucao=landing-pages", action: "Pedir orçamento de landing page" },
-  { title: "Sites Institucionais", image: "sites", mobile: true, href: "/orcamento?solucao=sites-institucionais", action: "Pedir orçamento de site" },
-  { title: "Minisites", image: "minisites", mobile: true, href: "/orcamento?solucao=minisites", action: "Pedir orçamento de minisite" },
-  { title: "Catálogos Digitais", image: "catalogos", mobile: true, href: "/orcamento?solucao=catalogos-digitais", action: "Pedir orçamento de catálogo" },
-  { title: "Cardápios Digitais", image: "cardapios", href: "/orcamento?solucao=cardapios-digitais", action: "Pedir orçamento de cardápio" },
+  { title: "Expirion", image: "expirion", mobile: true, href: "https://expirion.cloud", action: "Conhecer o Expirion" },
+  { title: "Landing Pages", image: "landing-pages", mobile: true, href: "/?solucao=landing-pages#orcamento", action: "Pedir orçamento de landing page" },
+  { title: "Sites Institucionais", image: "sites", mobile: true, href: "/?solucao=sites-institucionais#orcamento", action: "Pedir orçamento de site" },
+  { title: "Minisites", image: "minisites", mobile: true, href: "/?solucao=minisites#orcamento", action: "Pedir orçamento de minisite" },
+  { title: "Catálogos Digitais", image: "catalogos", mobile: true, href: "/?solucao=catalogos-digitais#orcamento", action: "Pedir orçamento de catálogo" },
+  { title: "Cardápios Digitais", image: "cardapios", href: "/?solucao=cardapios-digitais#orcamento", action: "Pedir orçamento de cardápio" },
 ];
 
 const steps = [
@@ -91,7 +92,7 @@ export default function Home() {
                 <Icon size={25} aria-hidden="true" /><b>{name}</b><p>{description}</p>
                 <div className="row">
                   {href && <Link className="btn sm" href={href} aria-label={`Conhecer ${name}`}>Saiba mais</Link>}
-                  <Link className="btn sm" href={`/orcamento?solucao=${slug}`}>Pedir orçamento</Link>
+                  <Link className="btn sm" href={`/?solucao=${slug}#orcamento`}>Pedir orçamento</Link>
                 </div>
               </article>;
             })}</div>
@@ -116,7 +117,10 @@ export default function Home() {
               <div className="im" aria-hidden="true"><div className="thumb ink"><b>Expirion</b></div></div>
               <div className="bd"><p className="meta"><span className="tag">SaaS</span></p><h3>Expirion</h3>
                 <p>Consulte a ISL Digital sobre a disponibilidade do produto.</p>
-                <div className="row"><a className="btn sm" href="#contato">Consultar disponibilidade</a></div>
+                <div className="row">
+                  <a className="btn p sm" href="https://expirion.cloud">Acessar Expirion</a>
+                  <a className="btn sm" href="#contato">Consultar disponibilidade</a>
+                </div>
               </div>
             </article>
           </div>
@@ -162,7 +166,7 @@ export default function Home() {
           <div className="foot-links"><strong>Explore</strong><a href="#solucoes">Soluções</a><a href="#portfolio">Portfólio</a><a href="#produtos">Produtos</a><a href="#sobre">Sobre</a></div>
           <div className="foot-links"><strong>Legal</strong><a href="/privacidade">Política de Privacidade</a><a href="/termos">Termos de Serviço</a></div>
           <div className="foot-links"><strong>Contato</strong>
-            <Link href="/orcamento">Solicitar orçamento</Link>
+            <a href="#orcamento">Solicitar orçamento</a>
             {email && <a href={`mailto:${email}`}>{email}</a>}
             {whatsapp && <a href={whatsapp}>Conversar pelo WhatsApp</a>}
           </div>

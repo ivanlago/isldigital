@@ -36,7 +36,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
           <h1>{service.name}</h1>
           <p>{service.description}</p>
           <p>{details.introduction}</p>
-          <div className="actions"><Link className="button primary" href={`/orcamento?solucao=${service.slug}`}>Solicitar orçamento</Link></div>
+          <div className="actions"><Link className="button primary" href={`/?solucao=${service.slug}#orcamento`}>Solicitar orçamento</Link></div>
         </div>
         <div className="tech">
           <h2 className="service-examples-title">Onde podemos ajudar</h2>

@@ -35,7 +35,7 @@ export function Navigation({ children, solutions }: { children: React.ReactNode;
           <div className="mega-panel">{solutions}</div>
         </details>
         {children}
-        <Link className="button primary nav-cta" href="/#contato">Solicitar orçamento</Link>
+        <Link className="button primary nav-cta" href="/#orcamento">Solicitar orçamento</Link>
       </nav>
     </div>
   );

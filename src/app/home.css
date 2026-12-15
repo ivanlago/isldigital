@@ -72,6 +72,9 @@ summary{cursor:pointer;font-weight:700;list-style:revert}details p{color:var(--t
 .fin{background:var(--g);border-radius:28px;padding:48px 28px;text-align:center;color:#fff}
 .fin .btn{background:#fff;color:#0B1020;border:0;margin-top:18px}
 footer{border-top:1px solid var(--bd);padding:40px 0;color:var(--tx2);font-size:14px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:2rem;align-items:start}
+.fgrid > div{min-width:0}
+.fgrid p{margin:.45rem 0 0}
 .wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:55;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4);font-size:26px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -95,9 +98,12 @@ footer{border-top:1px solid var(--bd);padding:40px 0;color:var(--tx2);font-size:
   .quote input, .quote textarea, .quote select { background: var(--bg); color: var(--tx); border-color: var(--bd); }
   .quote .primary { background: linear-gradient(120deg,#155e75,#6d28d9); }
   .quote .secondary { background: var(--sf); color: var(--tx); border-color: var(--bd); }
-  .foot-links { display: grid; align-content: start; gap: .35rem; }
-  .foot-note { margin-top: 1.5rem; }
-  .copyright { margin-top: 1.5rem; }
+  .foot-links { display: grid; align-content: start; gap: .45rem; }
+  .foot-links strong { color: var(--tx); font-size: .95rem; margin-bottom: .15rem; }
+  .foot-links a { color: var(--tx2); }
+  .foot-links a:hover { color: var(--tx); }
+  .foot-note { margin-top: 1rem; max-width: 28ch; }
+  .copyright { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--bd); }
   .wa { color: #082617; }
   .skip { z-index: 70; }
   @media(max-width: 900px) {
@@ -105,10 +111,14 @@ footer{border-top:1px solid var(--bd);padding:40px 0;color:var(--tx2);font-size:
     .nav .logo { margin-right: auto; }
     .menu-toggle { margin-left: 0; }
   }
+  @media(max-width: 900px) {
+    .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   @media(max-width: 500px) {
     section { padding-block: 48px; }
     .landing-hero { padding-top: 112px; }
     form { padding: 17px; }
+    .fgrid { grid-template-columns: 1fr; gap: 1.25rem; }
   }
   .offer-carousel { min-width: 0; padding: 0; }
   .offer-frame {

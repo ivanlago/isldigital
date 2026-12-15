@@ -79,6 +79,6 @@ export const faq = [
   ["Vocês atendem empresas de outras cidades?", "Sim. Estamos em Salvador e atendemos empresas de todo o Brasil."],
   ["Posso contratar apenas um minisite?", "Sim. Um minisite pode ser contratado como solução independente."],
   ["Como funciona o cardápio digital?", "O cliente acessa categorias, itens e preços pelo celular usando um link ou QR Code."],
-  ["Como solicitar um orçamento?", "Na seção Contato, escolha a solução e descreva os objetivos e funcionalidades do seu projeto."],
+  ["Como solicitar um orçamento?", "Na seção Orçamento, escolha a solução e descreva os objetivos e funcionalidades do seu projeto."],
   ["Quais produtos próprios a ISL Digital oferece?", "O Aggenda é nossa plataforma de gestão, agendamento e automação para negócios de saúde, beleza e bem-estar."],
 ];

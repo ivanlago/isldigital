@@ -6,8 +6,10 @@ import { useState } from "react";
 
 type Offer = {
   title: string;
+  description?: string;
   image?: string;
   mobile?: boolean;
+  imageExt?: "webp" | "png" | "jpg" | "jpeg";
   href: string;
   action: string;
 };
@@ -29,16 +31,16 @@ export function OfferCarousel({ offers }: { offers: Offer[] }) {
       <div className="offer-frame">
         {offer.image ? (
           <picture key={offer.image}>
-            {offer.mobile && <source media="(max-width: 600px)" srcSet={`/ofertas/${offer.image}-mobile.webp`} width={768} height={1152} />}
-            {/* Already optimized as responsive WebP files, with art direction via picture. */}
-            <img src={`/ofertas/${offer.image}-desktop.webp`} width={1200} height={800} alt="" fetchPriority={index === 0 ? "high" : "auto"} />
+            {offer.mobile && <source media="(max-width: 600px)" srcSet={`/ofertas/${offer.image}-mobile.${offer.imageExt ?? "webp"}`} width={768} height={1152} />}
+            {/* Optimized offer images, with art direction via picture when a mobile variant exists. */}
+            <img src={`/ofertas/${offer.image}-desktop.${offer.imageExt ?? "webp"}`} width={1200} height={800} alt="" fetchPriority={index === 0 ? "high" : "auto"} />
           </picture>
         ) : (
           <div className="docguard-slide" aria-hidden="true">
             <ShieldCheck size={40} />
-            <strong>DocGuard</strong>
-            <p>Documentos e vencimentos em um só lugar</p>
-            <div className="docguard-preview"><FileCheck2 size={22} /> Gestão documental</div>
+            <strong>{offer.title}</strong>
+            <p>{offer.description ?? "Produto SaaS da ISL Digital"}</p>
+            <div className="docguard-preview"><FileCheck2 size={22} /> Conheça o produto</div>
           </div>
         )}
       </div>
