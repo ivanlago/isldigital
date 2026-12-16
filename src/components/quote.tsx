@@ -66,7 +66,7 @@ export function Quote({ number, email, options, selected }: { number?: string; e
       </button>
       <div aria-live="polite">
         {status === "sent" && <div className="quote-result">
-          <p>Pedido enviado! Recebemos sua mensagem em {emailTo} e responderemos pelo e-mail informado.</p>
+          <p>Pedido enviado! Recebemos sua mensagem em {emailTo} e enviamos uma confirmação para o e-mail informado.</p>
           {number && draft && <a className="button secondary" href={`https://wa.me/${number}?text=${encodeURIComponent(draft)}`}>Também enviar pelo WhatsApp</a>}
         </div>}
         {status === "error" && <div className="quote-result">
