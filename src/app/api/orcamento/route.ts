@@ -35,6 +35,38 @@ function field(value: unknown, maxLength: number) {
   return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 }
 
+type EmailMessage = {
+  from: string;
+  to: string;
+  replyTo: string;
+  subject: string;
+  text: string;
+  html: string;
+};
+
+async function sendEmail(apiKey: string, message: EmailMessage) {
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from: message.from,
+      to: [message.to],
+      reply_to: message.replyTo,
+      subject: message.subject,
+      text: message.text,
+      html: message.html,
+    }),
+  });
+
+  if (!response.ok) {
+    const detail = await response.text().catch(() => "");
+    throw new Error(`Resend recusou o envio (HTTP ${response.status}): ${detail}`);
+  }
+}
+
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
   try {
@@ -101,38 +133,60 @@ export async function POST(request: Request) {
     `<p>${escapeHtml(description).replaceAll("\n", "<br>")}</p>`,
   ].join("\n");
 
-  let response: Response;
   try {
-    response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from,
-        to: [to],
-        reply_to: email,
-        subject: `Orçamento ISL Digital — ${solution}`,
-        text,
-        html,
-      }),
+    await sendEmail(apiKey, {
+      from,
+      to,
+      replyTo: email,
+      subject: `Orçamento ISL Digital — ${solution}`,
+      text,
+      html,
     });
   } catch (error) {
-    console.error("Falha de rede ao chamar o Resend.", error);
+    console.error("Falha ao enviar o orçamento pelo Resend.", error);
     return Response.json(
       { error: "Não foi possível enviar agora. Tente novamente em instantes." },
       { status: 502 },
     );
   }
 
-  if (!response.ok) {
-    const detail = await response.text().catch(() => "");
-    console.error(`Resend recusou o envio (HTTP ${response.status}): ${detail}`);
-    return Response.json(
-      { error: "Não foi possível enviar agora. Tente novamente em instantes." },
-      { status: 502 },
-    );
+  // Cópia de confirmação para quem preencheu. Se ela falhar, o pedido já
+  // chegou à ISL Digital, então o visitante não deve ver um erro.
+  const confirmationText = [
+    `Olá, ${name}.`,
+    "",
+    "Recebemos o seu pedido de orçamento pelo site isl.digital. Obrigado pelo contato!",
+    "",
+    `Solução: ${solution}`,
+    "",
+    "O que você nos contou:",
+    description,
+    "",
+    "Responderemos para este e-mail. Se quiser complementar alguma informação, é só responder esta mensagem.",
+    "",
+    "ISL Digital",
+  ].join("\n");
+  const confirmationHtml = [
+    `<p>Olá, ${escapeHtml(name)}.</p>`,
+    "<p>Recebemos o seu pedido de orçamento pelo site <strong>isl.digital</strong>. Obrigado pelo contato!</p>",
+    `<p><strong>Solução:</strong> ${escapeHtml(solution)}</p>`,
+    "<p><strong>O que você nos contou:</strong></p>",
+    `<p>${escapeHtml(description).replaceAll("\n", "<br>")}</p>`,
+    "<p>Responderemos para este e-mail. Se quiser complementar alguma informação, é só responder esta mensagem.</p>",
+    "<p>ISL Digital</p>",
+  ].join("\n");
+
+  try {
+    await sendEmail(apiKey, {
+      from,
+      to: email,
+      replyTo: to,
+      subject: "Recebemos seu pedido de orçamento — ISL Digital",
+      text: confirmationText,
+      html: confirmationHtml,
+    });
+  } catch (error) {
+    console.error("Pedido recebido, mas a confirmação ao visitante falhou.", error);
   }
 
   return Response.json({ ok: true });
