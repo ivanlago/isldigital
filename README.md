@@ -19,7 +19,14 @@ Acesse http://localhost:3000. Rode `npm run lint` e `npm run build` para validar
 
 ## Canal comercial
 
-Copie `.env.example` para `.env.local` e preencha `ISL_WHATSAPP_NUMBER` com o número comercial em formato internacional, apenas dígitos. Preencha também ISL_CONTACT_EMAIL com o endereço comercial para exibi-lo no rodapé e disponibilizar o encaminhamento do orçamento pelo aplicativo de e-mail. Reinicie o servidor de desenvolvimento ou execute um novo build. O formulário prepara o resumo no navegador e, com o canal configurado, oferece o encaminhamento ao WhatsApp. O resumo também pode ser baixado. A aplicação não persiste dados nem envia e-mails nesta etapa.
+Copie `.env.example` para `.env.local` e preencha `ISL_WHATSAPP_NUMBER` com o número comercial em formato internacional, apenas dígitos. Preencha também `ISL_CONTACT_EMAIL` com o endereço que recebe os pedidos de orçamento (também exibido no rodapé).
+
+O formulário envia o pedido pelo servidor, via [Resend](https://resend.com), para `ISL_CONTACT_EMAIL`, com o e-mail do visitante como `reply-to` — sem abrir o aplicativo de e-mail do cliente. Para isso, configure no ambiente do servidor:
+
+- `RESEND_API_KEY`: chave de API da conta Resend (somente no servidor, nunca no navegador).
+- `RESEND_FROM_EMAIL`: remetente, por exemplo `ISL Digital <contato@isl.digital>`. O domínio do remetente precisa estar verificado no Resend (registros DNS publicados) para o envio ser aceito.
+
+Sem `RESEND_API_KEY`, o formulário responde que o envio não está configurado e oferece WhatsApp/baixar resumo como alternativa. A aplicação não persiste os dados do formulário.
 
 As capas de produtos são ilustrações tipográficas. Os links do portfólio são mantidos em src/content/site.ts. Revise as condições comerciais do Aggenda e o conteúdo aprovado antes da publicação. O domínio canônico configurado no código é `isl.digital`.
 

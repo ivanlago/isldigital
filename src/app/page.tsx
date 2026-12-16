@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MessageCircle } from "lucide-react";
@@ -142,7 +143,7 @@ export default function Home() {
         <section id="orcamento"><div className="wrap narrow">
           <h2>Peça seu orçamento</h2>
           <p className="sub">Conte o que você precisa e prepare um resumo do projeto.</p>
-          <Quote number={phone} email={email} options={services.map(({ slug, name }) => ({ slug, name }))} />
+          <Suspense><Quote number={phone} email={email} options={services.map(({ slug, name }) => ({ slug, name }))} /></Suspense>
         </div></section>
 
         <section id="faq"><div className="wrap narrow">
