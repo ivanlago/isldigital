@@ -7,7 +7,7 @@ const navigation = [
   ["#solucoes", "Soluções"],
   ["#portfolio", "Portfólio"],
   ["#como-funciona", "Como funciona"],
-  ["#precos", "Produtos"],
+  ["#produtos", "Produtos"],
   ["#orcamento", "Orçamento"],
   ["#contato", "Contato"],
 ];

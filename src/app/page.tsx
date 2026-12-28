@@ -1,14 +1,14 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { MessageCircle } from "lucide-react";
 import { HomeHeader } from "../components/home-header";
 import { OfferCarousel } from "../components/offer-carousel";
-import { PortfolioFilter } from "../components/portfolio-filter";
 import { Quote } from "../components/quote";
 import { getContactEmail, getWhatsAppNumber } from "../content/contact";
 import { servicePageHref } from "../content/service-pages";
-import { aggenda, faq, groups, projects, services, subscriptionProducts } from "../content/site";
+import { aggenda, faq, groups, projects, services } from "../content/site";
 
 export const metadata: Metadata = {
   title: { absolute: "ISL Digital | Software, sites e SaaS" },
@@ -17,19 +17,14 @@ export const metadata: Metadata = {
   verification: { google: "Nx97LLJOpKucmw1lgdvee9N5B9bc15bXj0iEjv-gaX4" },
 };
 
-const portfolio = projects.map((project) => ({
-  ...project,
-  type: project.name === "Aggenda" ? "SaaS" : "Sites",
-}));
-const ownProducts = portfolio.filter(({ type }) => type === "SaaS");
 const offers = [
-  { title: "Aggenda", image: "aggenda", mobile: true, href: aggenda.url, action: "Conhecer o Aggenda" },
+  { title: "Aggenda", image: "aggenda", mobile: true, href: aggenda.url, action: "Conhecer o Aggenda", productLink: { href: `${aggenda.url}/#planos`, label: "Ver planos" } },
   { title: "Expirion", image: "expirion", mobile: true, href: "https://expirion.cloud", action: "Conhecer o Expirion" },
   { title: "Landing Pages", image: "landing-pages", mobile: true, href: "/?solucao=landing-pages#orcamento", action: "Pedir orçamento de landing page" },
   { title: "Sites Institucionais", image: "sites", mobile: true, href: "/?solucao=sites-institucionais#orcamento", action: "Pedir orçamento de site" },
-  { title: "Minisites", image: "minisites", mobile: true, href: "/?solucao=minisites#orcamento", action: "Pedir orçamento de minisite" },
-  { title: "Catálogos Digitais", image: "catalogos", mobile: true, href: "/?solucao=catalogos-digitais#orcamento", action: "Pedir orçamento de catálogo" },
-  { title: "Cardápios Digitais", image: "cardapios", href: "/?solucao=cardapios-digitais#orcamento", action: "Pedir orçamento de cardápio" },
+  { title: "Minisites", image: "minisites", mobile: true, href: "/?solucao=minisites#orcamento", action: "Pedir orçamento de minisite", productLink: { href: "https://isl.digital/minisites", label: "Acessar Minisites" } },
+  { title: "Catálogos Digitais", image: "catalogos", mobile: true, href: "/?solucao=catalogos-digitais#orcamento", action: "Pedir orçamento de catálogo", productLink: { href: "https://isl.digital/catalogos", label: "Acessar Catálogo Digital" } },
+  { title: "Cardápios Digitais", image: "cardapios", href: "/?solucao=cardapios-digitais#orcamento", action: "Pedir orçamento de cardápio", productLink: { href: "https://isl.digital/cardapios", label: "Acessar Cardápio Digital" } },
 ];
 
 const steps = [
@@ -38,29 +33,6 @@ const steps = [
   ["Desenvolvimento", "Você acompanha a construção em entregas parciais."],
   ["Entrega e suporte", "Publicamos o projeto e damos continuidade ao suporte conforme a proposta."],
 ];
-
-function Thumbnail({ name, url }: { name: string; url: string }) {
-  return <div className={name === "Devialize" ? "thumb ink" : "thumb"}>
-    <b>{name}</b><small>{new URL(url).hostname.replace(/^www\./, "")}</small>
-  </div>;
-}
-
-function ProjectCard({ project, product = false, wholeCard = false }: { project: (typeof projects)[number]; product?: boolean; wholeCard?: boolean }) {
-  const isAggenda = project.name === "Aggenda";
-  return <article className={wholeCard ? "card product-link-card" : "card"}>
-    <div className="im" aria-hidden="true"><Thumbnail name={project.name} url={project.url} /></div>
-    <div className="bd">
-      <p className="meta"><span className="tag">{project.category}</span></p>
-      <h3>{project.name}</h3>
-      <p>{project.description}</p>
-      {product && isAggenda && <p><strong>A partir de {aggenda.price}/mês</strong><br />{aggenda.trial}.</p>}
-      <div className="row">
-        <a className="btn p sm" href={project.url}>Acessar {project.name}</a>
-        {product && isAggenda && <a className="btn sm" href={`${aggenda.url}/#planos`}>Ver planos e teste grátis</a>}
-      </div>
-    </div>
-  </article>;
-}
 
 export default function Home() {
   const phone = getWhatsAppNumber();
@@ -100,30 +72,20 @@ export default function Home() {
           </div>)}
         </div></section>
 
-        <section id="portfolio"><div className="wrap">
-          <h2>Portfólio</h2>
-          <p className="sub">Conheça os produtos próprios e os sites desenvolvidos pela ISL Digital.</p>
-          <PortfolioFilter items={portfolio.map((project) => ({ name: project.name, type: project.type, card: <ProjectCard project={project} /> }))} />
-        </div></section>
-
-        <section id="precos"><div className="wrap">
-          <div id="produtos">
-            <h2>SaaS para assinar</h2>
-            <p className="sub">Conheça os produtos da ISL Digital e consulte as condições no site de cada um.</p>
-          </div>
-          <div className="grid">
-            {ownProducts.map((project) => <ProjectCard key={project.name} project={project} product />)}
-            {subscriptionProducts.map((project) => <ProjectCard key={project.name} project={project} wholeCard />)}
-            <article className="card">
-              <div className="im" aria-hidden="true"><div className="thumb ink"><b>Expirion</b></div></div>
-              <div className="bd"><p className="meta"><span className="tag">SaaS</span></p><h3>Expirion</h3>
-                <p>Consulte a ISL Digital sobre a disponibilidade do produto.</p>
-                <div className="row">
-                  <a className="btn p sm" href="https://expirion.cloud">Acessar Expirion</a>
-                  <a className="btn sm" href="#contato">Consultar disponibilidade</a>
+        <section id="portfolio" aria-labelledby="portfolio-title"><div className="wrap">
+          <h2 id="portfolio-title">Projetos selecionados</h2>
+          <p className="sub">Sites desenvolvidos pela ISL Digital.</p>
+          <div className="selected-projects">
+            {projects.map(({ name, description, url, screenshot }) => (
+              <article className="card" key={name}>
+                <Image className="project-screenshot" src={screenshot} alt={`Página inicial da ${name}`} width={1440} height={900} sizes="(max-width: 640px) 100vw, (max-width: 1160px) 50vw, 550px" />
+                <div className="bd">
+                  <h3>{name}</h3>
+                  <p>{description}</p>
+                  <div className="row"><a className="btn sm" href={url} aria-label={`Visitar site da ${name}`}>Visitar site</a></div>
                 </div>
-              </div>
-            </article>
+              </article>
+            ))}
           </div>
         </div></section>
 

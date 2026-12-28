@@ -12,6 +12,7 @@ type Offer = {
   imageExt?: "webp" | "png" | "jpg" | "jpeg";
   href: string;
   action: string;
+  productLink?: { href: string; label: string };
 };
 
 export function OfferCarousel({ offers }: { offers: Offer[] }) {
@@ -23,7 +24,7 @@ export function OfferCarousel({ offers }: { offers: Offer[] }) {
   }
 
   return (
-    <section className="offer-carousel" aria-label="Ofertas da ISL Digital" aria-roledescription="carrossel" onKeyDown={(event) => {
+    <section id="produtos" className="offer-carousel" aria-label="Ofertas da ISL Digital" aria-roledescription="carrossel" onKeyDown={(event) => {
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       event.preventDefault();
       move(event.key === "ArrowLeft" ? -1 : 1);
@@ -36,11 +37,11 @@ export function OfferCarousel({ offers }: { offers: Offer[] }) {
             <img src={`/ofertas/${offer.image}-desktop.${offer.imageExt ?? "webp"}`} width={1200} height={800} alt="" fetchPriority={index === 0 ? "high" : "auto"} />
           </picture>
         ) : (
-          <div className="docguard-slide" aria-hidden="true">
+          <div className="offer-product-slide" aria-hidden="true">
             <ShieldCheck size={40} />
             <strong>{offer.title}</strong>
             <p>{offer.description ?? "Produto SaaS da ISL Digital"}</p>
-            <div className="docguard-preview"><FileCheck2 size={22} /> Conheça o produto</div>
+            <div className="offer-product-preview"><FileCheck2 size={22} /> Conheça o produto</div>
           </div>
         )}
       </div>
@@ -51,7 +52,10 @@ export function OfferCarousel({ offers }: { offers: Offer[] }) {
           <button type="button" className="ib" onClick={() => move(1)} aria-label="Próxima oferta"><ChevronRight size={20} /></button>
         </div>
       </div>
-      <Link className="btn p sm offer-action" href={offer.href}>{offer.action}</Link>
+      <div className="row">
+        <Link className="btn p sm offer-action" href={offer.href}>{offer.action}</Link>
+        {offer.productLink && <a className="btn sm offer-action" href={offer.productLink.href}>{offer.productLink.label}</a>}
+      </div>
     </section>
   );
 }

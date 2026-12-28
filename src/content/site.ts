@@ -26,15 +26,18 @@ export const aggenda = {
 };
 
 export const projects = [
-  { name: "Aggenda", category: "SaaS", description: "Plataforma própria de gestão, agendamento e automação empresarial.", url: aggenda.url },
-  { name: "Nexorum", category: "Sites institucionais", description: "Website institucional desenvolvido com Next.js, React, TypeScript e Tailwind CSS.", url: "https://www.nexorum.io" },
-  { name: "Devialize", category: "Sites institucionais", description: "Site institucional que apresenta as soluções de software e desenvolvimento personalizado da Devialize.", url: "https://www.devialize.com/pt" },
-];
-
-export const subscriptionProducts = [
-  { name: "Minisites", category: "SaaS", description: "Crie uma página com seus serviços, contatos e links para compartilhar com clientes.", url: "https://isl.digital/minisites" },
-  { name: "Catálogo Digital", category: "SaaS", description: "Apresente seus produtos em um catálogo online com fotos, preços e consultas pelo WhatsApp.", url: "https://isl.digital/catalogos" },
-  { name: "Cardápio Digital", category: "SaaS", description: "Publique seu cardápio com fotos, preços e adicionais para acesso por link ou QR Code.", url: "https://isl.digital/cardapios" },
+  {
+    name: "Nexorum",
+    description: "Site institucional que apresenta a plataforma de inteligência para gestão de grandes projetos.",
+    url: "https://www.nexorum.io",
+    screenshot: "/portfolio/nexorum.webp",
+  },
+  {
+    name: "Devialize",
+    description: "Site institucional que apresenta os serviços de software e desenvolvimento sob medida da Devialize.",
+    url: "https://www.devialize.com/pt",
+    screenshot: "/portfolio/devialize.webp",
+  },
 ];
 
 export const process = [
@@ -80,5 +83,5 @@ export const faq = [
   ["Posso contratar apenas um minisite?", "Sim. Um minisite pode ser contratado como solução independente."],
   ["Como funciona o cardápio digital?", "O cliente acessa categorias, itens e preços pelo celular usando um link ou QR Code."],
   ["Como solicitar um orçamento?", "Na seção Orçamento, escolha a solução e descreva os objetivos e funcionalidades do seu projeto."],
-  ["Quais produtos próprios a ISL Digital oferece?", "O Aggenda é nossa plataforma de gestão, agendamento e automação para negócios de saúde, beleza e bem-estar."],
+  ["Quais produtos próprios a ISL Digital oferece?", "O Aggenda reúne gestão, agendamento e automação para negócios de saúde, beleza e bem-estar. O Expirion ajuda a organizar documentos, vencimentos e renovações."],
 ];
