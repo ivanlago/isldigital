@@ -38,6 +38,12 @@ export const projects = [
     url: "https://www.devialize.com/pt",
     screenshot: "/portfolio/devialize.webp",
   },
+  {
+    name: "Guardize",
+    description: "Landing page que apresenta a solução de monitoramento inteligente com reconhecimento facial da Guardize.",
+    url: "https://guadize-landingpage.vercel.app/",
+    screenshot: "/portfolio/guardize.webp",
+  },
 ];
 
 export const process = [
