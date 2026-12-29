@@ -44,6 +44,12 @@ export const projects = [
     url: "https://guadize-landingpage.vercel.app/",
     screenshot: "/portfolio/guardize.webp",
   },
+  {
+    name: "Palacete Pinho",
+    description: "Site que apresenta o Palacete Pinho e reúne informações sobre eventos, notícias, galeria e localização.",
+    url: "https://palacete-pinho-landingpage.vercel.app/pt",
+    screenshot: "/portfolio/palacete-pinho.webp",
+  },
 ];
 
 export const process = [
