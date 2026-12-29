@@ -82,7 +82,9 @@ export default function Home() {
                 <div className="bd">
                   <h3>{name}</h3>
                   <p>{description}</p>
-                  <div className="row"><a className="btn sm" href={url} aria-label={`Visitar site da ${name}`}>Visitar site</a></div>
+                  <div className="row">
+                    <a className="btn sm" href={url} target="_blank" rel="noopener noreferrer" aria-label={`Visitar site da ${name} (abre em nova aba)`}>Visitar site</a>
+                  </div>
                 </div>
               </article>
             ))}

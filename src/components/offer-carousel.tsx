@@ -18,6 +18,7 @@ type Offer = {
 export function OfferCarousel({ offers }: { offers: Offer[] }) {
   const [index, setIndex] = useState(0);
   const offer = offers[index];
+  const externalOffer = /^https?:\/\//i.test(offer.href);
 
   function move(offset: number) {
     setIndex((current) => (current + offset + offers.length) % offers.length);
@@ -53,8 +54,26 @@ export function OfferCarousel({ offers }: { offers: Offer[] }) {
         </div>
       </div>
       <div className="row">
-        <Link className="btn p sm offer-action" href={offer.href}>{offer.action}</Link>
-        {offer.productLink && <a className="btn sm offer-action" href={offer.productLink.href}>{offer.productLink.label}</a>}
+        <Link
+          className="btn p sm offer-action"
+          href={offer.href}
+          target={externalOffer ? "_blank" : undefined}
+          rel={externalOffer ? "noopener noreferrer" : undefined}
+          aria-label={externalOffer ? `${offer.action} (abre em nova aba)` : undefined}
+        >
+          {offer.action}
+        </Link>
+        {offer.productLink && (
+          <a
+            className="btn sm offer-action"
+            href={offer.productLink.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${offer.productLink.label} (abre em nova aba)`}
+          >
+            {offer.productLink.label}
+          </a>
+        )}
       </div>
     </section>
   );
